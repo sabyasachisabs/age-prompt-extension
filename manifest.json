@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Age Prompt for AI Chats",
+  "version": "1.0",
+  "description": "Prompts user age and adds context to ChatGPT, Gemini, and Perplexity chats",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://www.perplexity.ai/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://www.perplexity.ai/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
